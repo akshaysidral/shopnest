@@ -5,29 +5,25 @@ Rules → Rulesets**:
 
 - Require a pull request before merging.
 - Require **0** approvals so the solo maintainer can merge their own PRs.
-- Require these status checks:
-  - `CI / Validate`
-  - `SonarCloud / Analyze`
+- Require the `CI / Validate` status check.
+- Require the SonarCloud status check only after automatic analysis has
+  reported it on a pull request and it is available in the ruleset editor.
 - Require branches to be up to date before merging.
 - Block force pushes and branch deletion.
 - Do not add bypass actors.
 
 GitHub only offers status checks for selection after they have run at least
-once. Configure the repository's `SONAR_ORGANIZATION` variable and
-`SONAR_TOKEN` secret first, then open a test PR and select the checks above.
-Do not make either check required until it is visible in the ruleset editor.
+once. Wait for SonarCloud automatic analysis to report on a pull request before
+making its check required. Do not configure a CI-based SonarCloud scan for this
+project while automatic analysis is enabled.
 
 ## SonarCloud repository settings
 
-Create/import the `akshaysidral_shopnest` project in SonarCloud, then add:
-
-- Repository variable `SONAR_ORGANIZATION`: the SonarCloud organization key.
-- Repository secret `SONAR_TOKEN`: a SonarCloud token permitted to analyze the
-  project.
-
-The analysis includes the Next.js app and scans Node/NestJS and CDK TypeScript
-under `services`, `packages`, and `infra` as those source files are added.
-Quality-gate failures block the SonarCloud check.
+The `akshaysidral_shopnest` project is connected to GitHub and uses automatic
+analysis. No `SONAR_ORGANIZATION` repository variable or `SONAR_TOKEN` secret
+is needed. Keep the GitHub App installation authorized for this repository.
+Analysis is configured to cover source code as it is added to the project.
+Quality-gate results are reported by SonarCloud on analyzed pull requests.
 
 ## Pull request flow
 
