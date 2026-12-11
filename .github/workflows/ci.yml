@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - dev
+      - tst
+      - stg
+      - main
+  push:
+    branches:
+      - dev
+      - tst
+      - stg
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Lint workspaces
+        run: npm run lint
+
+      - name: Build workspaces
+        run: npm run build
+
+      - name: Test workspaces
+        run: npm test
+
+      - name: Synthesize CDK app
+        if: ${{ hashFiles('infra/cdk.json') != '' }}
+        run: ./node_modules/.bin/cdk synth --strict

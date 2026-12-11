@@ -114,13 +114,10 @@ across configured npm workspaces when present.
 ## CI, SonarCloud, and pull requests
 
 GitHub Actions runs workspace lint, build, and test scripts and synthesizes the
-CDK app when `infra/cdk.json` exists. SonarCloud analyzes the web, backend, and
-infrastructure TypeScript and waits for the quality gate.
-
-Before requiring the SonarCloud check in the `main` branch ruleset, create the
-SonarCloud project and set the `SONAR_ORGANIZATION` repository variable and
-`SONAR_TOKEN` repository secret. See
-[.github/BRANCH_RULESET.md](./.github/BRANCH_RULESET.md) for the branch ruleset
+CDK app when `infra/cdk.json` exists. SonarCloud uses automatic analysis for the
+web, backend, and infrastructure TypeScript; it does not require a repository
+token or organization variable. See
+[.github/BRANCH_RULESET.md](./.github/BRANCH_RULESET.md) for branch protection
 and pull request setup.
 
 ### AWS account setup
