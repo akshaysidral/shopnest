@@ -141,3 +141,36 @@ npx cdk bootstrap aws://<ACCOUNT_ID>/<REGION>
 
 CDK bootstrap changes the selected AWS account, so it is intentionally not run
 as part of local setup.
+
+## Phase 1.2-1.3: CDK app and infrastructure stack
+
+The CDK application lives in the `infra` npm workspace. Its `ShopNestStack`
+defines the on-demand DynamoDB table and GSI, private media bucket, Cognito
+user pool and web client, and HTTP API. The API authorizer and constructs are
+available for the NestJS Lambda integration in Phase 1B. From the repository
+root, install dependencies and validate the stack without deploying resources:
+
+```sh
+npm install
+npm run build
+npm test
+npm run cdk --workspace=@shopnest/infra -- synth --strict
+```
+
+The table, bucket, and user pool currently use `DESTROY` removal policies for
+the learning environment, as in the guide. Destroying the stack deletes the
+table and its data, empties and deletes the bucket, and deletes the user pool;
+use `RETAIN` before storing data that must be kept. Synthesis does not deploy
+or create AWS resources.
+
+CDK diff and deploy need a concrete AWS environment. Select the configured
+profile explicitly, for example:
+
+```sh
+cd infra
+npx cdk diff --profile shop-nest
+npx cdk deploy --profile shop-nest
+```
+
+The CDK app takes the account and region from the selected profile. Review the
+diff before deploying; deployment creates billable AWS resources.
