@@ -49,4 +49,5 @@ jobs:
 
       - name: Synthesize CDK app
         if: ${{ hashFiles('infra/cdk.json') != '' }}
-        run: ./node_modules/.bin/cdk synth --strict
+        run: ../node_modules/.bin/cdk synth --strict
+        working-directory: infra
