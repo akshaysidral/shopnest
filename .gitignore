@@ -4,6 +4,7 @@ out/
 cdk.out/
 .cdk.staging/
 coverage/
+services/api/dist/
 .env*
 *.local
 *.tsbuildinfo
