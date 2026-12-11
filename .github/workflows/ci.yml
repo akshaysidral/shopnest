@@ -3,9 +3,15 @@ name: CI
 on:
   pull_request:
     branches:
+      - dev
+      - tst
+      - stg
       - main
   push:
     branches:
+      - dev
+      - tst
+      - stg
       - main
 
 permissions:
