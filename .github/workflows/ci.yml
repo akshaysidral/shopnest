@@ -36,7 +36,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Lint workspaces
         run: npm run lint
@@ -49,4 +49,4 @@ jobs:
 
       - name: Synthesize CDK app
         if: ${{ hashFiles('infra/cdk.json') != '' }}
-        run: npm exec --workspace=@shopnest/infra -- cdk synth --strict
+        run: ./node_modules/.bin/cdk synth --strict
